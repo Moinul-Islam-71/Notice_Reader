@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="8dp"
+    android:clipToPadding="false"
+    android:gravity="end">
+
+
+<com.google.android.material.card.MaterialCardView
+android:id="@+id/messageCard"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#DCF8C6"
+    app:contentPadding="12dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="4dp"
+    android:maxWidth="280dp"
+    android:layout_marginStart="64dp"
+    android:layout_marginEnd="8dp">
+
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="vertical">
+
+<!-- Sender Name - Styled bold and slightly larger -->
+<TextView
+    android:id="@+id/tvSender"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textStyle="bold"
+    android:textSize="14sp"
+    android:textColor="#3C3C3C"
+android:layout_marginBottom="2dp"
+tools:text="You" />
+
+<!-- Message Body - Standard readable text -->
+<TextView
+    android:id="@+id/tvBody"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textSize="16sp"
+    android:textColor="#1A1A1A"
+tools:text="Hey, how are you doing today? Just wanted to check in and see if you received my last message." />
+
+<!-- Timestamp - Smaller, lighter, and aligned to the end -->
+<TextView
+    android:id="@+id/tvTime"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="end"
+android:textSize="11sp"
+android:textColor="#6A6A6A"
+android:layout_marginTop="4dp"
+tools:text="10:30 AM" />
+</LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>

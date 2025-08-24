@@ -1,0 +1,69 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.taiyo.noticeapp'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.taiyo.noticeapp"
+        minSdk 25
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat.v170
+    implementation libs.material
+    implementation libs.recyclerview
+    implementation libs.constraintlayout.v214
+
+
+// Retrofit + Gson
+    implementation libs.retrofit
+    implementation libs.converter.gson
+    implementation libs.logging.interceptor
+
+
+// Room (for selected groups)
+    implementation libs.room.runtime
+    annotationProcessor libs.room.compiler
+
+
+// Lifecycle (optional)
+    implementation libs.lifecycle.runtime
+
+
+// WorkManager for polling notifications
+    implementation libs.work.runtime
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+
+    implementation libs.material // Use the latest stable version
+}
